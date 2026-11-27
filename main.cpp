@@ -1,7 +1,6 @@
 #include <iostream>
 #include <windows.h>
 #include <random>
-#include <ctime>
 
 using namespace std;
 
@@ -11,7 +10,7 @@ struct PasswordSetting {
     bool use_digits;
 };
 
-int GeneratePassword(PasswordSetting my_setting){
+void GeneratePassword(PasswordSetting my_setting){
 
      int length = my_setting.length;
     bool special = my_setting.use_special;
@@ -45,8 +44,6 @@ int GeneratePassword(PasswordSetting my_setting){
     }
 
     cout << "Ваш пароль: " << password << endl;
-
-    return 0;
 }
 
 int Entering_values(){
@@ -61,7 +58,8 @@ int Entering_values(){
         return 1;
     }
 
-    char special;
+    char special, digits;
+
     cout << "Использовать в пароле спец.символы? y/n: ";
     cin >>  special;
     switch (special){
@@ -76,7 +74,6 @@ int Entering_values(){
             return 1;
     }
 
-    char digits;
     cout << "Использовать в пароле цифры? y/n: ";
     cin >> digits;
     switch(digits){
@@ -90,7 +87,9 @@ int Entering_values(){
             cout << "Введены неверные символы!";
             return 1;
     }
+    
     GeneratePassword(setting);
+    
     return 0;
 }
 
